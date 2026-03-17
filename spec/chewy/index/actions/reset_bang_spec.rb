@@ -9,11 +9,16 @@ describe Chewy::Index::Actions do
   end
 
   describe '.reset!', :orm do
+    # elasticsearch-ruby 9 builds a new namespace client on every `indices` call, so pin one
+    # for the expectations below to see the calls Chewy makes
+    let(:indices) { Chewy.client.indices }
+
     before do
       stub_model(:city)
       stub_index(:cities) do
         index_scope City
       end
+      allow(Chewy.client).to receive(:indices).and_return(indices)
     end
 
     context do
@@ -80,7 +85,7 @@ describe Chewy::Index::Actions do
       end
 
       specify 'emits remove_index for the unsuffixed name in a single update_aliases call' do
-        expect(CitiesIndex.client.indices).to receive(:update_aliases) do |**kwargs|
+        expect(indices).to receive(:update_aliases) do |**kwargs|
           actions = kwargs[:body][:actions]
           expect(actions).to include(remove_index: {index: 'cities'})
           expect(actions).to include(add: {index: 'cities_2013', alias: 'cities'})
@@ -105,7 +110,7 @@ describe Chewy::Index::Actions do
       end
 
       specify 'detaches the alias from the old suffix and attaches it to the new in a single update_aliases call' do
-        expect(CitiesIndex.client.indices).to receive(:update_aliases) do |**kwargs|
+        expect(indices).to receive(:update_aliases) do |**kwargs|
           actions = kwargs[:body][:actions]
           expect(actions).to include(remove: {index: 'cities_2013', alias: 'cities'})
           expect(actions).to include(add: {index: 'cities_2014', alias: 'cities'})
@@ -115,7 +120,7 @@ describe Chewy::Index::Actions do
       end
 
       specify 'deletes the old suffixed index after the alias is moved' do
-        expect(CitiesIndex.client.indices).to receive(:delete).with(index: ['cities_2013']).and_call_original
+        expect(indices).to receive(:delete).with(index: ['cities_2013']).and_call_original
         CitiesIndex.reset!('2014')
         expect(Chewy.client.indices.exists(index: 'cities_2013')).to eq(false)
       end
@@ -141,8 +146,8 @@ describe Chewy::Index::Actions do
       context 'activated' do
         let(:reset_disable_refresh_interval) { true }
         specify do
-          expect(CitiesIndex.client.indices).to receive(:put_settings).with(index: name, body: before_import_body).once
-          expect(CitiesIndex.client.indices).to receive(:put_settings).with(index: name, body: after_import_body).once
+          expect(indices).to receive(:put_settings).with(index: name, body: before_import_body).once
+          expect(indices).to receive(:put_settings).with(index: name, body: after_import_body).once
           expect(CitiesIndex).to receive(:import).with(suffix: suffix, journal: false, refresh: false).and_call_original
           expect(CitiesIndex.reset!(suffix)).to eq(true)
         end
@@ -162,9 +167,9 @@ describe Chewy::Index::Actions do
           end
 
           specify do
-            expect(CitiesIndex.client.indices)
+            expect(indices)
               .to receive(:put_settings).with(index: name, body: before_import_body).once
-            expect(CitiesIndex.client.indices).to receive(:put_settings).with(index: name, body: after_import_body).once
+            expect(indices).to receive(:put_settings).with(index: name, body: after_import_body).once
             expect(CitiesIndex)
               .to receive(:import).with(suffix: suffix, journal: false, refresh: false).and_call_original
             expect(CitiesIndex.reset!(suffix)).to eq(true)
@@ -181,7 +186,7 @@ describe Chewy::Index::Actions do
       context 'not activated' do
         let(:reset_disable_refresh_interval) { false }
         specify do
-          expect(CitiesIndex.client.indices).not_to receive(:put_settings)
+          expect(indices).not_to receive(:put_settings)
           expect(CitiesIndex).to receive(:import).with(suffix: suffix, journal: false, refresh: true).and_call_original
           expect(CitiesIndex.reset!(suffix)).to eq(true)
         end
@@ -207,8 +212,8 @@ describe Chewy::Index::Actions do
       context 'activated' do
         let(:reset_no_replicas) { true }
         specify do
-          expect(CitiesIndex.client.indices).to receive(:put_settings).with(index: name, body: before_import_body).once
-          expect(CitiesIndex.client.indices).to receive(:put_settings).with(index: name, body: after_import_body).once
+          expect(indices).to receive(:put_settings).with(index: name, body: before_import_body).once
+          expect(indices).to receive(:put_settings).with(index: name, body: after_import_body).once
           expect(CitiesIndex).to receive(:import).with(suffix: suffix, journal: false, refresh: true).and_call_original
           expect(CitiesIndex.reset!(suffix)).to eq(true)
         end
@@ -217,7 +222,7 @@ describe Chewy::Index::Actions do
       context 'not activated' do
         let(:reset_no_replicas) { false }
         specify do
-          expect(CitiesIndex.client.indices).not_to receive(:put_settings)
+          expect(indices).not_to receive(:put_settings)
           expect(CitiesIndex).to receive(:import).with(suffix: suffix, journal: false, refresh: true).and_call_original
           expect(CitiesIndex.reset!(suffix)).to eq(true)
         end

@@ -52,6 +52,7 @@ Chewy is compatible with MRI 3.2-4.0.
 
 | Chewy version | Elasticsearch version              |
 | ------------- | ---------------------------------- |
+| 9.0.x         | 8.x, 9.x                           |
 | 8.0.x         | 8.x                                |
 | 7.2.x         | 7.x                                |
 | 7.1.x         | 7.x                                |
@@ -102,7 +103,7 @@ development:
 Make sure you have Elasticsearch up and running. You can [install](https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html) it locally, but the easiest way is to use [Docker](https://www.docker.com/get-started):
 
 ```shell
-$ docker run --rm --name elasticsearch -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -e "xpack.security.enabled=false" elasticsearch:8.15.0
+$ docker run --rm --name elasticsearch -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -e "xpack.security.enabled=false" elasticsearch:9.5.7
 ```
 
 ### Security

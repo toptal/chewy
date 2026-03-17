@@ -8,7 +8,7 @@ ARG MISE_VERSION=v2026.7.11
 # (.github/workflows/ruby.yml).
 ARG RUBY_VERSION=4.0.10
 # The default of docker-compose.yml and the version of the CI service.
-ARG ES_VERSION=8.19.13
+ARG ES_VERSION=9.6.0
 
 # Maestro builds a new image only when the build block of devcontainer.json
 # changes, not when this file changes. Bump the value there.

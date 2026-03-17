@@ -22,7 +22,7 @@ Make all of them pass before a merge.
 - `.devcontainer/start_services.sh` starts Elasticsearch on port 9250 and Redis on port 6379, on the loopback addresses, at each container start.
   The session has no Docker, so do not run `docker compose`.
   Run the script again when `curl localhost:9250` or `redis-cli ping` does not answer.
-- Elasticsearch is 8.19.13, the default of `docker-compose.yml` and the version of CI (`ES_VERSION` in `.devcontainer/Dockerfile`).
+- Elasticsearch is 9.6.0, the default of `docker-compose.yml` and the newest version of CI (`ES_VERSION` in `.devcontainer/Dockerfile`).
   It has the settings of `docker-compose.yml`, a 512 MB heap, machine learning off and no fsync (`eatmydata`), so that the specs run fast on a laptop disk.
   Its data and logs are in `/tmp/elasticsearch/`, so a remote pod restart deletes the indices.
   It uses about 1 GB of memory, and a remote `nano` pod has 2 GiB for all processes: when a process is OOMKilled, start the remote session with `--size medium`.
@@ -77,7 +77,7 @@ Make all of them pass before a merge.
 ## Dependencies
 
 - CI tests Ruby 3.2, 3.3, 3.4 and 4.0, each with the Rails 7.2, 8.0 and 8.1 gemfiles in `gemfiles/`.
-- The gemspec allows Ruby `>= 3.2` and `elasticsearch` `>= 8.14, < 9.0`.
+- The gemspec allows Ruby `>= 3.2` and `elasticsearch` `>= 8.14, < 10.0`.
 
 ## Evidence
 

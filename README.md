@@ -67,13 +67,9 @@ newest supported Elasticsearch and the minor version bumps may include breaking 
 See our [migration guide](migration_guide.md) for detailed upgrade instructions between
 various Chewy versions.
 
-### Active Record
+### Rails
 
-The following Active Record versions are supported by Chewy:
-
-- 7.2
-- 8.0
-- 8.1
+Chewy requires ActiveSupport 8.1 or later, and Active Record 8.1 or later when used with Active Record. Chewy 8.x also supports Rails 7.2 and 8.0; see the [migration guide](migration_guide.md) before upgrading to Chewy 9.
 
 ## Getting Started
 

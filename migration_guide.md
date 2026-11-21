@@ -7,12 +7,13 @@ Chewy alongside a matching Elasticsearch version.
 ## Chewy 8/Elasticsearch 8 to Chewy 9/Elasticsearch 9
 
 The Chewy 8 to 9 upgrade is relatively straightforward compared to previous major versions.
-The primary changes concern the `elasticsearch` Ruby gem version and the scroll notification
-payload format; no index mapping or query DSL changes are required.
+The primary changes concern the minimum Rails version, the `elasticsearch` Ruby gem version and
+the scroll notification payload format; no index mapping or query DSL changes are required.
 
 In order to upgrade Chewy 8/Elasticsearch 8 to Chewy 9/Elasticsearch 9 in the most seamless manner you have to:
 
 * Upgrade to the latest 8.x stable releases (Chewy 8.4.1, Elasticsearch 8.19.x). Your ES cluster must be on 8.19.x before upgrading to 9.x.
+* Upgrade Rails/ActiveSupport to >= 8.1 — Chewy 9 drops support for Rails 7.2 and 8.0, which have reached end-of-life.
 * Study carefully [Breaking changes in 9.0](https://www.elastic.co/docs/release-notes/elasticsearch/breaking-changes), make sure your application conforms. Notable changes that may affect Chewy users:
   * Stricter bulk API request parsing — malformed action lines that were previously tolerated are now rejected.
   * The legacy `_knn_search` endpoint has been removed — use the `knn` clause in `_search` instead.

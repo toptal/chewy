@@ -58,13 +58,11 @@ bundle exec rubocop
 Chewy maintains gemfiles for each supported Rails version. Set `BUNDLE_GEMFILE` to test against a specific one:
 
 ```bash
-BUNDLE_GEMFILE=gemfiles/rails.8.0.activerecord.gemfile bundle exec rspec
+BUNDLE_GEMFILE=gemfiles/rails.8.1.activerecord.gemfile bundle exec rspec
 ```
 
 Available gemfiles:
 
-- `gemfiles/rails.7.2.activerecord.gemfile`
-- `gemfiles/rails.8.0.activerecord.gemfile`
 - `gemfiles/rails.8.1.activerecord.gemfile`
 
 ### Testing against Elasticsearch 8.x

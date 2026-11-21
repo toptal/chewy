@@ -9,7 +9,7 @@ Read `README.md` and `CONTRIBUTING.md` first.
 docker compose up -d                     # Elasticsearch on localhost:9250 and Redis on localhost:6379 for the specs (not in a Maestro session)
 bundle exec rspec                        # all specs
 bundle exec rspec spec/path/to_spec.rb   # one file; add :LINE for one example
-BUNDLE_GEMFILE=gemfiles/rails.8.0.activerecord.gemfile bundle exec rspec  # specs with one Rails version
+BUNDLE_GEMFILE=gemfiles/rails.8.1.activerecord.gemfile bundle exec rspec  # specs with one Rails version
 bundle exec rubocop                      # lint
 ```
 
@@ -76,7 +76,7 @@ Make all of them pass before a merge.
 
 ## Dependencies
 
-- CI tests Ruby 3.2, 3.3, 3.4 and 4.0, each with the Rails 7.2, 8.0 and 8.1 gemfiles in `gemfiles/`.
+- CI tests Ruby 3.2, 3.3, 3.4 and 4.0, each with the Rails 8.1 gemfile in `gemfiles/`.
 - The gemspec allows Ruby `>= 3.2` and `elasticsearch` `>= 8.14, < 10.0`.
 
 ## Evidence

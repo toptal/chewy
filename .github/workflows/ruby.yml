@@ -26,15 +26,11 @@ jobs:
       fail-fast: false
       matrix:
         ruby: [ '3.2', '3.3', '3.4', '4.0' ]
-        gemfile: [rails.7.2.activerecord, rails.8.0.activerecord, rails.8.1.activerecord]
+        gemfile: [rails.8.1.activerecord]
         elasticsearch: ['9.6.0']
         include:
-          - ruby: '3.3'
-            gemfile: rails.7.2.activerecord
-            elasticsearch: '8.19.26'
-            es_gem_constraint: '~> 8.14'
-          - ruby: '3.4'
-            gemfile: rails.8.0.activerecord
+          - ruby: '3.2'
+            gemfile: rails.8.1.activerecord
             elasticsearch: '8.19.26'
             es_gem_constraint: '~> 8.14'
           - ruby: '4.0'

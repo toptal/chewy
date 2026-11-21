@@ -10,6 +10,7 @@
 
 * [#1009](https://github.com/toptal/chewy/pull/1009): **(Breaking)** Add Elasticsearch 9.x support while retaining ES 8.x compatibility. The `elasticsearch` gem dependency now allows `>= 8.14, < 10.0`. ([@mattmenefee][])
   * The `search_query.chewy` notification payload for scroll requests now nests `scroll_id` under `body:` (i.e. `{scroll: '1m', body: {scroll_id: '...'}}` instead of `{scroll: '1m', scroll_id: '...'}`). Update any application code that subscribes to scroll notification payloads.
+* [#1092](https://github.com/toptal/chewy/pull/1092): **(Breaking)** Drop support for Rails < 8.1, as Rails 7.2 and 8.0 have reached end-of-life. Chewy now requires ActiveSupport >= 8.1. ([@mattmenefee][])
 
 ## 8.4.1 (2026-06-19)
 

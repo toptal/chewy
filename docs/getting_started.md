@@ -1,7 +1,7 @@
 # Getting Started with Chewy
 
 This tutorial walks you through building search for a small media library app
-(books and authors) using Chewy 9.x, Elasticsearch 9.x and Rails 7.2+.
+(books and authors) using Chewy 9.x, Elasticsearch 9.x and Rails 8.1+.
 By the end you will have an index, automatic model updates, a reusable search
 form object, a controller that serves results, and tests.
 
@@ -10,7 +10,7 @@ form object, a controller that serves results, and tests.
 | Dependency | Version |
 |---|---|
 | Ruby | 3.2+ |
-| Rails | 7.2+ |
+| Rails | 8.1+ |
 | Chewy | 9.x |
 | Elasticsearch | 9.x |
 

@@ -77,7 +77,7 @@ Make all of them pass before a merge.
 ## Dependencies
 
 - CI tests Ruby 3.2, 3.3, 3.4 and 4.0, each with the Rails 7.2, 8.0 and 8.1 gemfiles in `gemfiles/`.
-- The gemspec allows Ruby `>= 3.2` and `elasticsearch` `>= 8.14, < 9.0`.
+- The gemspec allows Ruby `>= 3.2` and `elasticsearch` `>= 8.14, < 10.0`.
 
 ## Evidence
 

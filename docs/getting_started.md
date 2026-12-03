@@ -1,7 +1,7 @@
 # Getting Started with Chewy
 
 This tutorial walks you through building search for a small media library app
-(books and authors) using Chewy 8.x, Elasticsearch 8.x and Rails 7.2+.
+(books and authors) using Chewy 9.x, Elasticsearch 9.x and Rails 7.2+.
 By the end you will have an index, automatic model updates, a reusable search
 form object, a controller that serves results, and tests.
 
@@ -11,14 +11,14 @@ form object, a controller that serves results, and tests.
 |---|---|
 | Ruby | 3.2+ |
 | Rails | 7.2+ |
-| Chewy | 8.x |
-| Elasticsearch | 8.x |
+| Chewy | 9.x |
+| Elasticsearch | 9.x |
 
 Start Elasticsearch with Docker:
 
 ```shell
 docker run --rm -p 9200:9200 -e "discovery.type=single-node" \
-  -e "xpack.security.enabled=false" elasticsearch:8.15.0
+  -e "xpack.security.enabled=false" elasticsearch:9.5.7
 ```
 
 Add Chewy to your Gemfile and bundle:

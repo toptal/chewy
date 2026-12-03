@@ -67,6 +67,18 @@ Available gemfiles:
 - `gemfiles/rails.8.0.activerecord.gemfile`
 - `gemfiles/rails.8.1.activerecord.gemfile`
 
+### Testing against Elasticsearch 8.x
+
+The suite runs against Elasticsearch 9.x by default. CI also runs some jobs against Elasticsearch 8.x, which rejects requests from the 9.x `elasticsearch` gem, so those jobs pin the gem to `~> 8.14`. To do the same locally, start an 8.x container and add the pin to the gemfile you test with. Afterwards, restore the gemfile and update its ignored lockfile back to the 9.x gem:
+
+```bash
+ES_VERSION=8.19.3 docker compose up elasticsearch_test -d
+echo "gem 'elasticsearch', '~> 8.14'" >> gemfiles/rails.8.1.activerecord.gemfile
+BUNDLE_GEMFILE=gemfiles/rails.8.1.activerecord.gemfile bundle exec rspec
+git checkout -- gemfiles/rails.8.1.activerecord.gemfile
+BUNDLE_GEMFILE=gemfiles/rails.8.1.activerecord.gemfile bundle update elasticsearch
+```
+
 ## Pull requests
 
 If you're new to open source, [How to Contribute to Open Source][2] is a great place to start.

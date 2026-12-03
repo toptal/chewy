@@ -1,0 +1,5 @@
+# Maestro build context: deny all, then allow the devcontainer. The repo
+# tracks no Gemfile.lock, so .devcontainer/Dockerfile copies no repo file.
+*
+!.devcontainer
+!.devcontainer/**

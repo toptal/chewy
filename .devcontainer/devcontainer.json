@@ -1,0 +1,32 @@
+{
+  "name": "chewy",
+  "build": {
+    "dockerfile": "Dockerfile",
+    // The repo root, as in the other Maestro repos. .maestroignore allows only
+    // .devcontainer/.
+    "context": "..",
+    "args": {
+      // Maestro does not rebuild the image when the Dockerfile changes. Bump
+      // this value with each change to the Dockerfile.
+      "DEVCONTAINER_REVISION": "1"
+    }
+  },
+  "remoteUser": "vscode",
+
+  "containerEnv": {
+    // Where the Dockerfile installs Ruby and the gems.
+    "MISE_DATA_DIR": "/opt/mise",
+    // The base image sets no locale, so Ruby reads files as US-ASCII.
+    "LANG": "C.UTF-8"
+  },
+
+  "remoteEnv": {
+    // Session shells do not get the image's PATH. remoteEnv, not containerEnv:
+    // a containerEnv PATH reaches PID 1 with ${containerEnv:PATH} unresolved.
+    "PATH": "/opt/mise/shims:${containerEnv:PATH}"
+  },
+
+  "postCreateCommand": ".devcontainer/post_create.sh",
+  "postStartCommand": ".devcontainer/post_start.sh",
+  "postAttachCommand": "echo 'bundle exec rspec | bundle exec rubocop'"
+}

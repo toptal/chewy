@@ -1,0 +1,5 @@
+# Maestro local state (do not commit)
+config.local.json
+sessions.yaml
+worktrees/
+workspaces/

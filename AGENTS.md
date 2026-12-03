@@ -89,3 +89,7 @@ Make all of them pass before a merge.
 
 Get a person's approval before you change `lib/chewy/version.rb`, `chewy.gemspec`, `Rakefile`, `.github/`, `gemfiles/` or `AGENTS.md`.
 Pin each GitHub Action to a commit SHA, as `.github/workflows/ruby.yml` does.
+
+`.devcontainer/`, `.maestro/` and `.maestroignore` (the Maestro session set-up) also need a person's approval.
+After a change to `.devcontainer/Dockerfile`, bump `DEVCONTAINER_REVISION` in `.devcontainer/devcontainer.json`: Maestro does not see the change.
+When CI changes its newest Ruby or its Elasticsearch version, change `RUBY_VERSION` or `ES_VERSION` in `.devcontainer/Dockerfile` too.

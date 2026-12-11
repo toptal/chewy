@@ -7,7 +7,7 @@ module Chewy
       extend ActiveSupport::Concern
 
       module ClassMethods
-        # Checks index existance. Supports suffixes. Returns true or false
+        # Checks index existence. Supports suffixes. Returns true or false
         #
         #   UsersIndex.exists? #=> true
         #   UsersIndex.exists?('11-2024') #=> false

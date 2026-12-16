@@ -52,8 +52,8 @@ Chewy is compatible with MRI 3.2-4.0.
 
 | Chewy version | Elasticsearch version              |
 | ------------- | ---------------------------------- |
-| 8.0.x         | 8.x                                |
-| 7.2.x         | 7.x                                |
+| 8.x           | 8.x                                |
+| 7.2.x - 7.6.x | 7.x                                |
 | 7.1.x         | 7.x                                |
 | 7.0.x         | 6.8, 7.x                           |
 | 6.0.0         | 5.x, 6.x                           |
@@ -72,6 +72,7 @@ The following Active Record versions are supported by Chewy:
 
 - 7.2
 - 8.0
+- 8.1
 
 ## Getting Started
 

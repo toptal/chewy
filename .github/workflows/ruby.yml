@@ -82,3 +82,14 @@ jobs:
           ruby-version: 3.4
           bundler-cache: true
       - run: bundle exec rubocop --format github
+
+  # A single check for branch protection to require, as the names of the
+  # matrix jobs change with the matrix.
+  ci-status:
+    if: always()
+    needs: [test, rubocop]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1

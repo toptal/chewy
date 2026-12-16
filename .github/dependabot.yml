@@ -1,11 +1,4 @@
 version: 2
-registries:
-  toptal-github:
-    type: "git"
-    url: "https://github.com"
-    username: "x-access-token"
-    password: "${{secrets.DEPENDABOT_GITHUB_TOKEN}}"
-
 updates:
   - package-ecosystem: bundler
     directory: "/"
@@ -21,9 +14,6 @@ updates:
       - "no-jira"
       - "ruby"
       - "dependencies"
-    registries:
-      - toptal-github
-    insecure-external-code-execution: allow
     open-pull-requests-limit: 3
   - package-ecosystem: "github-actions"
     directory: "/"

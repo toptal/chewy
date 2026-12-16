@@ -21,14 +21,14 @@ do so.
 ### Prerequisites
 
 - Ruby 3.2+
-- Docker (for Elasticsearch)
+- Docker (for Elasticsearch and Redis)
 
-### Starting Elasticsearch
+### Starting Elasticsearch and Redis
 
-The test suite expects Elasticsearch on `localhost:9250`. The easiest way to start it is with Docker Compose:
+The test suite expects Elasticsearch on `localhost:9250` and Redis on `localhost:6379` (for the `delayed_sidekiq` specs). The easiest way to start both is with Docker Compose:
 
 ```bash
-docker compose up elasticsearch_test -d
+docker compose up -d
 ```
 
 If you prefer a native Elasticsearch installation, use the provided Rake tasks instead:

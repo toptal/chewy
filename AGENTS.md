@@ -6,7 +6,7 @@ Read `README.md` and `CONTRIBUTING.md` first.
 ## Commands
 
 ```sh
-docker compose up elasticsearch_test -d  # Elasticsearch on localhost:9250 for the specs (not in a Maestro session)
+docker compose up -d                     # Elasticsearch on localhost:9250 and Redis on localhost:6379 for the specs (not in a Maestro session)
 bundle exec rspec                        # all specs
 bundle exec rspec spec/path/to_spec.rb   # one file; add :LINE for one example
 BUNDLE_GEMFILE=gemfiles/rails.8.0.activerecord.gemfile bundle exec rspec  # specs with one Rails version

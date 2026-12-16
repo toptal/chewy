@@ -68,7 +68,7 @@ Chewy.settings = {
 
 All connection options, except the `:prefix`, are passed to the `Elasticseach::Client.new` ([chewy/lib/chewy.rb](https://github.com/toptal/chewy/blob/f5bad9f83c21416ac10590f6f34009c645062e89/lib/chewy.rb#L153-L160)):
 
-Here's the relevant Elasticsearch documentation on the subject: https://rubydoc.info/gems/elasticsearch-transport#setting-hosts
+Here's the relevant Elasticsearch documentation on the subject: https://www.elastic.co/docs/reference/elasticsearch/clients/ruby/configuration
 
 ## Index update strategies
 

@@ -18,7 +18,7 @@ Start Elasticsearch with Docker:
 
 ```shell
 docker run --rm -p 9200:9200 -e "discovery.type=single-node" \
-  -e "xpack.security.enabled=false" elasticsearch:8.15.0
+  -e "xpack.security.enabled=false" elasticsearch:8.19.13
 ```
 
 Add Chewy to your Gemfile and bundle:

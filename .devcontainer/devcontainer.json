@@ -8,7 +8,7 @@
     "args": {
       // Maestro does not rebuild the image when the Dockerfile changes. Bump
       // this value with each change to the Dockerfile.
-      "DEVCONTAINER_REVISION": "1"
+      "DEVCONTAINER_REVISION": "2"
     }
   },
   "remoteUser": "vscode",

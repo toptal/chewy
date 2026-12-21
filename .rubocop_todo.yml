@@ -24,14 +24,6 @@ Layout/MultilineMethodCallIndentation:
   Exclude:
     - 'spec/chewy/rake_helper_spec.rb'
 
-# Offense count: 1
-# This cop supports safe autocorrection (--autocorrect).
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: final_newline, final_blank_line
-Layout/TrailingEmptyLines:
-  Exclude:
-    - 'gemfiles/rails.8.0.activerecord.gemfile'
-
 # Offense count: 2
 # Configuration parameters: AllowedMethods.
 # AllowedMethods: enums

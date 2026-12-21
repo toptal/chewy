@@ -52,6 +52,7 @@ Chewy is compatible with MRI 3.2-4.0.
 
 | Chewy version | Elasticsearch version              |
 | ------------- | ---------------------------------- |
+| 9.0.x         | 8.x, 9.x                           |
 | 8.x           | 8.x                                |
 | 7.2.x - 7.6.x | 7.x                                |
 | 7.1.x         | 7.x                                |
@@ -66,13 +67,9 @@ newest supported Elasticsearch and the minor version bumps may include breaking 
 See our [migration guide](migration_guide.md) for detailed upgrade instructions between
 various Chewy versions.
 
-### Active Record
+### Rails
 
-The following Active Record versions are supported by Chewy:
-
-- 7.2
-- 8.0
-- 8.1
+Chewy requires ActiveSupport 8.1 or later, and Active Record 8.1 or later when used with Active Record. Chewy 8.x also supports Rails 7.2 and 8.0; see the [migration guide](migration_guide.md) before upgrading to Chewy 9.
 
 ## Getting Started
 
@@ -103,7 +100,7 @@ development:
 Make sure you have Elasticsearch up and running. You can [install](https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html) it locally, but the easiest way is to use [Docker](https://www.docker.com/get-started):
 
 ```shell
-$ docker run --rm --name elasticsearch -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -e "xpack.security.enabled=false" elasticsearch:8.19.13
+$ docker run --rm --name elasticsearch -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" -e "xpack.security.enabled=false" elasticsearch:9.6.0
 ```
 
 ### Security

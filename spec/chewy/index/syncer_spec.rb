@@ -115,4 +115,23 @@ describe Chewy::Index::Syncer, :orm do
 
   include_examples 'sync'
   include_examples 'sync', parallel: 0
+
+  context 'when permanent connection checkout is disallowed' do
+    let!(:cities) { Array.new(3) { |i| City.create!(name: "Name#{i + 1}") } }
+
+    before do
+      CitiesIndex.import!(cities)
+      cities.first.destroy
+      cities.last.update(name: 'Name5')
+    end
+
+    include_context 'permanent connection checkout disallowed'
+
+    [0, {in_threads: 1}].each do |parallel|
+      specify "sync with parallel: #{parallel}", :aggregate_failures do
+        expect(described_class.new(CitiesIndex, parallel: parallel).perform).to eq(2)
+        expect(ActiveRecord::Base.connection_pool).not_to be_active_connection
+      end
+    end
+  end
 end

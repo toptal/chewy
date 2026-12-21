@@ -6,6 +6,8 @@
 
 ### Bug Fixes
 
+* [#1093](https://github.com/toptal/chewy/pull/1093): Fixed raw imports, sync and parallel imports raising `ActiveRecord::ActiveRecordError` when `ActiveRecord.permanent_connection_checkout` is `:disallowed`, and logging deprecation warnings when it is `:deprecated`. These features also return their database connection to the pool, so threaded raw imports no longer exhaust it. ([@mattmenefee][])
+
 ### Changes
 
 ## 8.4.1 (2026-06-19)

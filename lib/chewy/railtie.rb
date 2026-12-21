@@ -49,7 +49,7 @@ module Chewy
     initializer 'chewy.migration_strategy' do
       ActiveSupport.on_load(:active_record) do
         ActiveRecord::Migration.prepend(MigrationStrategy)
-        ActiveRecord::Migrator.prepend(MigrationStrategy) if defined? ActiveRecord::Migrator
+        ActiveRecord::Migrator.prepend(MigrationStrategy)
       end
     end
 

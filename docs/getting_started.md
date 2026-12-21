@@ -9,7 +9,7 @@ form object, a controller that serves results, and tests.
 
 | Dependency | Version |
 |---|---|
-| Ruby | 3.2+ |
+| Ruby | 3.3+ |
 | Rails | 7.2+ |
 | Chewy | 8.x |
 | Elasticsearch | 8.x |

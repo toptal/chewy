@@ -673,4 +673,41 @@ describe Chewy::Index::Adapter::ActiveRecord, :active_record do
       end
     end
   end
+
+  context 'when permanent connection checkout is disallowed' do
+    subject { described_class.new(City) }
+
+    let!(:cities) { Array.new(3) { |i| City.create!(rating: i) } }
+    let(:raw_import) { ->(hash) { RawCity.new(hash['id']) } }
+
+    include_context 'permanent connection checkout disallowed'
+
+    specify '#import with raw_import' do
+      imported = []
+      subject.import(City.where(nil), raw_import: raw_import) { |data| imported << data }
+      expect(imported).to eq([{index: [RawCity.new(1), RawCity.new(2), RawCity.new(3)]}])
+    end
+
+    specify '#import_fields without typecasting' do
+      expect(subject.import_fields(typecast: false).to_a).to eq([[1, 2, 3]])
+    end
+
+    specify '#import_fields with fields and without typecasting' do
+      imported_fields = subject.import_fields(fields: [:rating], typecast: false).to_a
+      expect(imported_fields).to eq([[[1, 0], [2, 1], [3, 2]]])
+    end
+
+    specify '#load with raw_import' do
+      loaded_cities = subject.load([1, 3], _index: 'cities', raw_import: raw_import)
+      expect(loaded_cities).to eq([RawCity.new(1), RawCity.new(3)])
+    end
+
+    specify 'raw queries return their connection to the pool' do
+      subject.load([1], _index: 'cities', raw_import: raw_import)
+      subject.import(City.where(nil), raw_import: raw_import) { true }
+      subject.import_fields(typecast: false).to_a
+      subject.import_fields(fields: [:rating], typecast: false).to_a
+      expect(ActiveRecord::Base.connection_pool).not_to be_active_connection
+    end
+  end
 end

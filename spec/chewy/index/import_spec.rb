@@ -520,6 +520,24 @@ describe Chewy::Index::Import do
       end
 
       it_behaves_like 'importing'
+
+      context 'when permanent connection checkout is disallowed' do
+        let!(:cities) { Array.new(3) { |i| City.create!(name: "Name#{i + 1}") } }
+
+        include_context 'permanent connection checkout disallowed'
+
+        specify { expect { import }.to update_index(CitiesIndex).and_reindex(cities) }
+
+        specify 'raw import in a worker thread' do
+          options = {parallel: {in_threads: 1}, raw_import: ->(attributes) { City.instantiate(attributes) }}
+          expect { CitiesIndex.import(options) }.to update_index(CitiesIndex).and_reindex(cities)
+        end
+
+        specify 'the calling thread keeps no connection' do
+          import
+          expect(ActiveRecord::Base.connection_pool).not_to be_active_connection
+        end
+      end
     end
 
     context 'parallel with context' do

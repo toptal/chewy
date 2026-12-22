@@ -62,9 +62,9 @@ module Chewy
             sql = scope.to_sql
 
             if fields.present?
-              target.connection.select_rows(sql)
+              target.with_connection { |connection| connection.select_rows(sql) }
             else
-              target.connection.select_values(sql)
+              target.with_connection { |connection| connection.select_values(sql) }
             end
           end
         end
@@ -101,12 +101,12 @@ module Chewy
 
         def raw_default_scope_where_ids_in(ids, converter)
           sql = default_scope_where_ids_in(ids).to_sql
-          object_class.connection.execute(sql).map(&converter)
+          object_class.with_connection { |connection| connection.execute(sql).map(&converter) }
         end
 
         def raw(scope, converter)
           sql = scope.to_sql
-          object_class.connection.execute(sql).map(&converter)
+          object_class.with_connection { |connection| connection.execute(sql).map(&converter) }
         end
 
         def relation_class

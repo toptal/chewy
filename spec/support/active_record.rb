@@ -107,6 +107,19 @@ module ActiveRecordClassHelpers
   end
 end
 
+# `ActiveRecord::Base.connection` is not checked once the thread holds a
+# permanent lease, so release the one the example's setup took. Hooks rather
+# than `around`, as DatabaseCleaner itself calls `connection`.
+RSpec.shared_context 'permanent connection checkout disallowed' do
+  before do
+    @previous_connection_checkout = ActiveRecord.permanent_connection_checkout
+    ActiveRecord::Base.release_connection
+    ActiveRecord.permanent_connection_checkout = :disallowed
+  end
+
+  after { ActiveRecord.permanent_connection_checkout = @previous_connection_checkout }
+end
+
 RSpec.configure do |config|
   config.include ActiveRecordClassHelpers
 

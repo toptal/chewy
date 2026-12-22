@@ -137,9 +137,9 @@ module Chewy
 
       def source_and_index_data
         @source_and_index_data ||= if @parallel
-          ::ActiveRecord::Base.connection.close if defined?(::ActiveRecord::Base)
+          ::ActiveRecord::Base.release_connection if defined?(::ActiveRecord::Base)
           result = ::Parallel.map(%i[source index], @parallel, &SOURCE_OR_INDEX_DATA_WORKER.curry[self, @index])
-          ::ActiveRecord::Base.connection.reconnect! if defined?(::ActiveRecord::Base)
+          ::ActiveRecord::Base.with_connection(&:reconnect!) if defined?(::ActiveRecord::Base)
           if result.first.keys.first == :source
             [result.first.values.first, result.second.values.first]
           else
@@ -189,14 +189,14 @@ module Chewy
         size = processor_count.zero? ? index_data.size : (index_data.size / processor_count.to_f).ceil
         batches = index_data.each_slice(size)
 
-        ::ActiveRecord::Base.connection.close if defined?(::ActiveRecord::Base)
+        ::ActiveRecord::Base.release_connection if defined?(::ActiveRecord::Base)
         curried_outdated_ids_worker = OUTDATED_IDS_WORKER.curry[outdated_sync_field_type, source_data.to_h, @index, batches.size]
         result = ::Parallel.map(
           batches,
           @parallel,
           &curried_outdated_ids_worker
         ).flatten(1)
-        ::ActiveRecord::Base.connection.reconnect! if defined?(::ActiveRecord::Base)
+        ::ActiveRecord::Base.with_connection(&:reconnect!) if defined?(::ActiveRecord::Base)
         result
       end
 

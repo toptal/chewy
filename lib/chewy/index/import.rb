@@ -219,13 +219,13 @@ module Chewy
           ActiveSupport::Notifications.instrument 'import_objects.chewy', index: self do |payload|
             batches = adapter.import_references(*objects, routine.options.slice(:batch_size)).to_a
 
-            ::ActiveRecord::Base.connection.close if defined?(::ActiveRecord::Base)
+            ::ActiveRecord::Base.release_connection if defined?(::ActiveRecord::Base)
             results = ::Parallel.map_with_index(
               batches,
               parallel_options_with_progress(routine.parallel_options, bar),
               &IMPORT_WORKER.curry[self, routine.options, batches.size]
             )
-            ::ActiveRecord::Base.connection.reconnect! if defined?(::ActiveRecord::Base)
+            ::ActiveRecord::Base.with_connection(&:reconnect!) if defined?(::ActiveRecord::Base)
             errors, import, leftovers = process_parallel_import_results(results)
             errors.concat(process_parallel_leftovers(leftovers, routine)) if leftovers.present?
 

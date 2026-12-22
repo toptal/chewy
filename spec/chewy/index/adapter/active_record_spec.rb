@@ -673,4 +673,90 @@ describe Chewy::Index::Adapter::ActiveRecord, :active_record do
       end
     end
   end
+
+  describe 'raw_import with multiple databases' do
+    subject { described_class.new(City) }
+
+    let(:raw_city) { Struct.new(:id, :name) }
+    let(:raw_import) { ->(row) { raw_city.new(row['id'], row['name']) } }
+    let(:second_database) { {adapter: 'sqlite3', database: ':memory:'} }
+    let(:second_cities) { [raw_city.new(1, 'Second1'), raw_city.new(2, 'Second2')] }
+
+    # Both databases have a cities table, so a query sent to the wrong one
+    # returns the wrong rows instead of raising
+    before { City.insert_all!([{id: 2, name: 'Primary2'}, {id: 3, name: 'Primary3'}]) }
+
+    def seed_second_database
+      City.connection.create_table(:cities) { |t| t.string :name }
+      City.insert_all!(second_cities.map(&:to_h))
+    end
+
+    def raw_import_batches(*args)
+      batches = []
+      subject.import(*args, raw_import: raw_import) { |batch| batches << batch }
+      batches
+    end
+
+    def raw_load(ids, **options)
+      subject.load(ids, _index: 'cities', raw_import: raw_import, **options)
+    end
+
+    context 'when the model belongs to a second database' do
+      before do
+        stub_model(:second_record) { self.abstract_class = true }
+        SecondRecord.establish_connection(second_database)
+        stub_model(:city, SecondRecord)
+        seed_second_database
+      end
+
+      after { SecondRecord.remove_connection }
+
+      specify { expect(raw_import_batches(City.all)).to eq([{index: second_cities}]) }
+      specify { expect(raw_import_batches([1, 2])).to eq([{index: second_cities}]) }
+      specify { expect(raw_import_batches(City.order(:id).to_a)).to eq([{index: second_cities}]) }
+      specify { expect(raw_load([1, 2])).to eq(second_cities) }
+
+      it 'follows a load scope that returns a relation from the primary database' do
+        stub_model(:primary_city) { self.table_name = 'cities' }
+        loaded_cities = raw_load([2, 3], scope: -> { PrimaryCity.where(id: [2, 3]) })
+
+        expect(loaded_cities).to eq([raw_city.new(2, 'Primary2'), raw_city.new(3, 'Primary3')])
+      end
+    end
+
+    context 'when ApplicationRecord is switched to another shard' do
+      let(:connection_handler) { ActiveRecord::Base.connection_handler }
+
+      # Registers the shard directly, because connects_to would also reconnect
+      # the default shard and lose its in-memory database
+      before do
+        stub_model(:application_record) { self.abstract_class = true }
+        ApplicationRecord.connection_class = true
+        stub_model(:city, ApplicationRecord)
+        connection_handler.establish_connection(second_database, shard: :second)
+        on_second_shard { seed_second_database }
+      end
+
+      after { connection_handler.remove_connection_pool('ActiveRecord::Base', shard: :second) }
+
+      def on_second_shard(&block)
+        ApplicationRecord.connected_to(shard: :second, &block)
+      end
+
+      it 'imports a scope from the second shard' do
+        batches = on_second_shard { raw_import_batches(City.all) }
+        expect(batches).to eq([{index: second_cities}])
+      end
+
+      it 'imports ids from the second shard' do
+        batches = on_second_shard { raw_import_batches([1, 2]) }
+        expect(batches).to eq([{index: second_cities}])
+      end
+
+      it 'loads from the shard that is current at each call' do
+        expect(raw_load([2])).to eq([raw_city.new(2, 'Primary2')])
+        expect(on_second_shard { raw_load([1, 2]) }).to eq(second_cities)
+      end
+    end
+  end
 end

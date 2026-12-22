@@ -101,20 +101,16 @@ module Chewy
 
         def raw_default_scope_where_ids_in(ids, converter)
           sql = default_scope_where_ids_in(ids).to_sql
-          object_class.connection.execute(sql).map(&converter)
+          target.connection.execute(sql).map(&converter)
         end
 
         def raw(scope, converter)
           sql = scope.to_sql
-          object_class.connection.execute(sql).map(&converter)
+          scope.connection.execute(sql).map(&converter)
         end
 
         def relation_class
           ::ActiveRecord::Relation
-        end
-
-        def object_class
-          ::ActiveRecord::Base
         end
       end
     end

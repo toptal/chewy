@@ -6,6 +6,8 @@
 
 ### Bug Fixes
 
+* [#1094](https://github.com/toptal/chewy/pull/1094): Fix `raw_import` running its queries on the `ActiveRecord::Base` connection instead of the model's. For a model in another database, or after switching role or shard with `ApplicationRecord.connected_to`, an import or load could raise `ActiveRecord::StatementInvalid` or silently use rows from the wrong database, and an import by ids or objects could delete valid documents from the index. Re-import any affected index after upgrading. ([@mattmenefee][])
+
 ### Changes
 
 ## 8.4.1 (2026-06-19)

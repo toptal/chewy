@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: getplumber/plumber@e18ebae58440cee6258b2d0b4cd079047d640c62 # v0.7.29
+      - uses: getplumber/plumber@5af465042dd0f62daaecc670b7cae4c32100179e # v0.7.38
         with:
           # Code scanning upload needs security-events write, which PRs
           # from forks do not get. The report stays available as a
